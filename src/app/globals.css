@@ -4,23 +4,55 @@
  * "Engineer's notebook" palette: warm paper, near-black ink, one signal-orange
  * accent. Hairline rules do the structural work; no gradients or glows.
  *
- * Utilities: bg-paper / bg-paper-2 / bg-ink / bg-ink-2, text-ink / text-muted,
- * text-signal / bg-signal, border-line (on paper) and border-line-dark (on ink).
+ * Two token families:
+ *   page  - paper / paper-2 / paper-3 backgrounds, ink text, muted, line.
+ *           These FLIP in dark mode (ink becomes the light text colour), so
+ *           "inverse" pills and buttons (bg-ink text-paper) keep working.
+ *   band  - band / band-2 surfaces with on-band text, muted-dark, line-dark.
+ *           The deliberately dark sections (skills, contact, footer, featured
+ *           card). They stay dark in both modes.
+ * Text on the orange accent always uses on-signal (a fixed near-black).
+ *
+ * Dark mode: `.dark` on <html>, set before first paint by the inline script
+ * in app/layout.tsx (stored choice, else the OS preference).
  */
 :root {
+  color-scheme: light;
   --paper: #f3f0e8;
   --paper-2: #e9e4d8;
   --paper-3: #fbfaf6;
   --ink: #161614;
-  --ink-2: #22211e;
-  --ink-3: #2e2d29;
   --muted: #6b675d;
-  --muted-dark: #a19d92;
   --line: #d8d2c3;
-  --line-dark: #3a3934;
-  /* Signal orange: a deeper tone for text on paper (AA), a brighter one on ink. */
+  --grid-line: rgb(22 22 20 / 0.06);
+  /* Signal orange: a deeper tone for text on paper (AA), a brighter one on dark surfaces. */
   --signal: #e14d1b;
   --signal-bright: #ff6b35;
+  --on-signal: #161614;
+
+  --band: #161614;
+  --band-2: #22211e;
+  --on-band: #f3f0e8;
+  --muted-dark: #a19d92;
+  --line-dark: #3a3934;
+}
+
+/* Warm near-black "night paper": same character, not a blue-black. */
+.dark {
+  color-scheme: dark;
+  --paper: #141311;
+  --paper-2: #1b1a17;
+  --paper-3: #1f1e1a;
+  --ink: #ede9df;
+  --muted: #a39f94;
+  --line: #312f2a;
+  --grid-line: rgb(237 233 223 / 0.045);
+  --signal: #ff7040;
+
+  /* Bands sit a step darker than the page so they still read as separate sections. */
+  --band: #0c0b0a;
+  --band-2: #171614;
+  --line-dark: #2b2a26;
 }
 
 @theme inline {
@@ -32,15 +64,21 @@
   --color-paper-2: var(--paper-2);
   --color-paper-3: var(--paper-3);
   --color-ink: var(--ink);
-  --color-ink-2: var(--ink-2);
-  --color-ink-3: var(--ink-3);
   --color-muted: var(--muted);
-  --color-muted-dark: var(--muted-dark);
   --color-line: var(--line);
-  --color-line-dark: var(--line-dark);
   --color-signal: var(--signal);
   --color-signal-bright: var(--signal-bright);
+  --color-on-signal: var(--on-signal);
+
+  --color-band: var(--band);
+  --color-band-2: var(--band-2);
+  --color-on-band: var(--on-band);
+  --color-muted-dark: var(--muted-dark);
+  --color-line-dark: var(--line-dark);
 }
+
+/* `dark:` utilities follow the .dark class, not only the OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   * {
@@ -52,7 +90,7 @@
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
     scrollbar-width: thin;
-    scrollbar-color: rgb(22 22 20 / 0.3) transparent;
+    scrollbar-color: color-mix(in oklab, var(--ink) 30%, transparent) transparent;
   }
   /* Anchored sections land below the sticky header. */
   section[id] {
@@ -60,6 +98,7 @@
   }
   body {
     @apply bg-paper text-ink antialiased;
+    transition: background-color 0.25s ease, color 0.25s ease;
     font-feature-settings: "ss01", "cv11";
     cursor: default;
   }
@@ -69,7 +108,7 @@
   }
   ::selection {
     background: var(--signal-bright);
-    color: var(--ink);
+    color: var(--on-signal);
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -115,8 +154,8 @@
 /* Graph-paper texture for the hero, fading out at the edges. */
 @utility graph-paper {
   background-image:
-    linear-gradient(rgb(22 22 20 / 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(22 22 20 / 0.06) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 32px 32px;
   mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
 }

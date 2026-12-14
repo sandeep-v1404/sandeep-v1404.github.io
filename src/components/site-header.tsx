@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ArrowDownToLine, Menu, X } from "lucide-react";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { NAV, PROFILE } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
@@ -67,6 +68,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2 lg:ml-2">
+          <ThemeToggle />
           <a
             href={PROFILE.resumeUrl}
             download="Sandeep-Valpasani-Resume.pdf"

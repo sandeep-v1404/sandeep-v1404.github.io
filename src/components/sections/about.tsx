@@ -57,7 +57,7 @@ export function About() {
               data-reveal
               href={current.url}
               {...external}
-              className="group relative flex min-h-56 flex-col justify-between gap-6 rounded-2xl bg-ink p-6 text-paper sm:col-span-2 sm:p-8"
+              className="group relative flex min-h-56 flex-col justify-between gap-6 rounded-2xl bg-band p-6 text-on-band sm:col-span-2 sm:p-8"
             >
               <Corner />
               <p className="label text-signal-bright">Now · {current.period}</p>
@@ -75,7 +75,7 @@ export function About() {
             data-reveal
             href={PROFILE.github}
             {...external}
-            className="group relative flex min-h-56 flex-col justify-between gap-6 rounded-2xl bg-signal-bright p-6 text-ink"
+            className="group relative flex min-h-56 flex-col justify-between gap-6 rounded-2xl bg-signal-bright p-6 text-on-signal"
           >
             <Corner tone="signal" />
             <GitHubIcon className="size-6" />
@@ -140,8 +140,8 @@ export function About() {
 /** Corner arrow on clickable tiles. */
 function Corner({ tone = "ink" }: { tone?: "ink" | "signal" | "paper" }) {
   const styles = {
-    ink: "border-line-dark text-paper group-hover:bg-signal-bright group-hover:text-ink group-hover:border-signal-bright",
-    signal: "border-ink/25 text-ink group-hover:bg-ink group-hover:text-signal-bright",
+    ink: "border-line-dark text-on-band group-hover:bg-signal-bright group-hover:text-on-signal group-hover:border-signal-bright",
+    signal: "border-on-signal/25 text-on-signal group-hover:bg-on-signal group-hover:text-signal-bright",
     paper: "border-ink/15 text-ink group-hover:bg-ink group-hover:text-paper",
   }[tone];
   return (

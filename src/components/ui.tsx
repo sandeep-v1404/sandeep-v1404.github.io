@@ -10,7 +10,7 @@ export function RichText({ text, tone = "paper" }: { text: string; tone?: Tone }
     <>
       {parts.map((part, i) =>
         i % 2 ? (
-          <strong key={i} className={cn("font-medium", tone === "ink" ? "text-paper" : "text-ink")}>
+          <strong key={i} className={cn("font-medium", tone === "ink" ? "text-on-band" : "text-ink")}>
             {part}
           </strong>
         ) : (
@@ -57,7 +57,7 @@ export function SectionHeading({
         <SectionLabel index={index} tone={tone}>
           {label}
         </SectionLabel>
-        <h2 className={cn("display text-5xl text-balance sm:text-6xl lg:text-7xl", dark ? "text-paper" : "text-ink")}>{title}</h2>
+        <h2 className={cn("display text-5xl text-balance sm:text-6xl lg:text-7xl", dark ? "text-on-band" : "text-ink")}>{title}</h2>
         {description && (
           <p className={cn("max-w-2xl text-base leading-relaxed sm:text-lg", dark ? "text-muted-dark" : "text-muted")}>
             {description}
@@ -87,11 +87,11 @@ export function Tag({ children, tone = "paper" }: { children: React.ReactNode; t
 export const btn = {
   ink: "inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 text-sm font-medium text-paper transition-colors hover:bg-signal focus-visible:outline-2 focus-visible:outline-offset-2",
   signal:
-    "inline-flex h-12 items-center justify-center gap-2 rounded-full bg-signal-bright px-6 text-sm font-medium text-ink transition-colors hover:bg-paper focus-visible:outline-2 focus-visible:outline-offset-2",
+    "inline-flex h-12 items-center justify-center gap-2 rounded-full bg-signal-bright px-6 text-sm font-medium text-on-signal transition-colors hover:bg-on-band focus-visible:outline-2 focus-visible:outline-offset-2",
   outline:
     "inline-flex h-12 items-center justify-center gap-2 rounded-full border border-ink/20 px-6 text-sm font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2",
   outlineDark:
-    "inline-flex h-12 items-center justify-center gap-2 rounded-full border border-line-dark px-6 text-sm font-medium text-paper transition-colors hover:border-paper hover:bg-paper hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2",
+    "inline-flex h-12 items-center justify-center gap-2 rounded-full border border-line-dark px-6 text-sm font-medium text-on-band transition-colors hover:border-on-band hover:bg-on-band hover:text-band focus-visible:outline-2 focus-visible:outline-offset-2",
   icon: "grid size-12 place-items-center rounded-full border border-ink/15 text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2",
 };
 

@@ -12,7 +12,7 @@ export function Contact() {
     { label: "Résumé", value: "Download PDF", href: PROFILE.resumeUrl, icon: ArrowDownToLine, ext: false, download: true },
   ];
   return (
-    <section id="contact" className="border-t border-line-dark bg-ink pt-20 pb-16 text-paper sm:pt-28">
+    <section id="contact" className="border-t border-line-dark bg-band pt-20 pb-16 text-on-band sm:pt-28">
       <div className="container-page grid gap-14 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
         <div data-reveal className="min-w-0 space-y-8">
           <SectionLabel index="06" tone="ink">

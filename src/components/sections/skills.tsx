@@ -3,7 +3,7 @@ import { SKILLS } from "@/lib/content";
 
 export function Skills() {
   return (
-    <section id="skills" className="bg-ink py-20 text-paper sm:py-28">
+    <section id="skills" className="bg-band py-20 text-on-band sm:py-28">
       <div className="container-page space-y-12 sm:space-y-16">
         <SectionHeading
           tone="ink"

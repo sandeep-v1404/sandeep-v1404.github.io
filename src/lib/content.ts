@@ -160,6 +160,7 @@ export const FEATURED_PROJECT: Project & {
     "shadcn/ui",
     "React PDF",
     "Recharts",
+    "Zoho SMTP",
     "Netlify",
   ],
   live: "https://urbanescapetours.in",
@@ -182,12 +183,14 @@ export const FEATURED_PROJECT: Project & {
     { value: "19", label: "PostgreSQL tables with row-level security" },
     { value: "87", label: "Automated database tests" },
     { value: "4", label: "PDF document types generated in the browser" },
+    { value: "5", label: "Automated email flows for customers and staff" },
   ],
   points: [
     "Tour packages, quote requests and WhatsApp enquiries for customers; enquiries, CRM, quotations, trips, invoices, expenses and reports for staff.",
     "**19-table PostgreSQL schema** with row-level security, column-level grants, exclusion constraints that block vehicle and driver double-booking, and auto-numbering triggers.",
     "Quotation engine (per-km and fixed pricing, two-tier extra-km rules, live WhatsApp message) with quotations, GST invoices, brochures and duty slips as **client-side PDFs** to stay within serverless limits.",
     "Cash-basis trip accounting, KPI dashboards, CSV/JSON exports, token-gated guest trip passes, and **technical SEO** (JSON-LD, sitemap, on-demand cache revalidation).",
+    "**Transactional email via Zoho SMTP**: enquiry alerts and confirmations, booking confirmations, payment receipts and a daily 7 AM staff summary from a scheduled function.",
   ],
 };
 
@@ -240,7 +243,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     kicker: "Urban Escape Tours · Product design",
     title: "Software designed around how a business actually works",
     context:
-      "A website and business system for a Hyderabad travel agency, built end to end on my own: the public site where customers browse tour packages and request quotes, and the admin where staff handle **enquiries, quotations, trips, payments, expenses and invoices**.",
+      "A website and business system for a Hyderabad travel agency, built end to end on my own: the public site where customers browse tour packages and request quotes, the admin where staff handle **enquiries, quotations, trips, payments, expenses and invoices**, and a private trip pass for booked guests.",
     stepsLabel: "Decisions that shaped it",
     steps: [
       {
@@ -253,15 +256,36 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
       {
         title: "Rules live in the database",
-        text: "Vehicle and driver double-booking is blocked by **Postgres exclusion constraints**, not only in the UI. All 19 tables use row-level security, and **87 automated tests** cover access rules and money calculations.",
+        text: "Vehicle and driver double-booking is blocked by **Postgres exclusion constraints**, not only in the UI, and document numbers come from per-year triggers. All 19 tables use **row-level security**, with column-level grants hiding internal fields like GSTIN, bank details and vehicle compliance data from the public.",
+      },
+      {
+        title: "No secret key in the app",
+        text: "The Supabase service-role key is never used. Guest trip passes, enquiry submission (**rate-limited to 5 an hour per phone**) and the scheduled staff summary go through **security-definer Postgres functions** that expose exactly the fields each one needs.",
+      },
+      {
+        title: "Email that never blocks the business",
+        text: "Transactional email through **Zoho SMTP** from the agency's own domain: enquiry alerts and customer confirmations, booking confirmations with the trip pass and packing list, payment receipts, traveller-details alerts, and a **7 AM staff summary** from a Netlify scheduled function. Sends are best-effort with short timeouts, so a slow mail server never stops an enquiry, trip or payment from saving.",
       },
       {
         title: "Engineered for free tiers",
-        text: "Hosted on Netlify and Supabase free plans: **PDFs render in the browser** to stay within serverless time limits, receipt photos are compressed before upload, and public pages refresh on edit **without a rebuild**.",
+        text: "Hosted on Netlify and Supabase free plans: **PDFs render in the browser** to stay within serverless time limits, receipt photos are compressed before upload, public pages refresh on edit **without a rebuild**, a health check keeps the free database from pausing, and the owner can download a full JSON backup.",
+      },
+      {
+        title: "Tested without a live database",
+        text: "**87 database tests** run every migration in an in-memory Postgres (PGlite) to check access rules, double-booking, numbering and trip-pass gating, and **30 logic tests** cover the quotation engine, GST maths and odometer settlement.",
       },
     ],
     takeaway: "A real business runs on it, and I owned every decision, from the schema to the PDF layout.",
-    stack: ["Next.js 16", "Supabase", "PostgreSQL", "Row-level security", "React PDF", "Netlify"],
+    stack: [
+      "Next.js 16",
+      "Supabase",
+      "PostgreSQL",
+      "Row-level security",
+      "React PDF",
+      "Zoho SMTP",
+      "Netlify Scheduled Functions",
+      "PGlite",
+    ],
     link: { href: "https://urbanescapetours.in", label: "urbanescapetours.in" },
   },
 ];

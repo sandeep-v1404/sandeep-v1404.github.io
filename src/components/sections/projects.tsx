@@ -23,17 +23,17 @@ export function Projects() {
         />
 
         {/* Flagship */}
-        <article data-reveal className="grid overflow-hidden rounded-3xl bg-ink text-paper lg:grid-cols-[1.5fr_1fr]">
+        <article data-reveal className="grid overflow-hidden rounded-3xl bg-band text-on-band lg:grid-cols-[1.5fr_1fr]">
           <div className="space-y-8 p-6 sm:p-10 lg:p-12">
             <p className="label flex flex-wrap items-center gap-3 text-muted-dark">
-              <span className="rounded-full bg-signal-bright px-2.5 py-1 text-ink">Featured</span>
+              <span className="rounded-full bg-signal-bright px-2.5 py-1 text-on-signal">Featured</span>
               <span>Live product</span>
               <span aria-hidden>·</span>
               <span>{F.date}</span>
             </p>
             <div className="space-y-3">
               <h3 className="display text-5xl sm:text-7xl">{F.title}</h3>
-              <p className="text-lg text-paper/90">{F.tagline}</p>
+              <p className="text-lg text-on-band/90">{F.tagline}</p>
               <p className="max-w-xl text-[0.95rem] leading-relaxed text-muted-dark">{F.context}</p>
             </div>
             <ul className="space-y-3.5">
@@ -59,7 +59,7 @@ export function Projects() {
           </div>
 
           {/* Spec sheet */}
-          <aside className="flex flex-col border-t border-line-dark bg-ink-2 lg:border-t-0 lg:border-l" aria-label="Project facts">
+          <aside className="flex flex-col border-t border-line-dark bg-band-2 lg:border-t-0 lg:border-l" aria-label="Project facts">
             <p className="label border-b border-line-dark px-6 py-4 text-muted-dark sm:px-10">Spec sheet</p>
             <dl className="flex-1">
               {F.highlights.map((h) => (
@@ -71,7 +71,7 @@ export function Projects() {
             </dl>
             <div className="space-y-3 border-b border-line-dark px-6 py-6 sm:px-10">
               <p className="label text-muted-dark">Staff modules</p>
-              <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm text-paper/85">
+              <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm text-on-band/85">
                 {F.modules.map((m) => (
                   <li key={m} className="flex items-center gap-2">
                     <span aria-hidden className="size-1 shrink-0 rounded-full bg-signal-bright" />

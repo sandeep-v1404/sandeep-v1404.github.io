@@ -130,7 +130,7 @@ function TechTicker({ items }: { items: string[] }) {
     </ul>
   );
   return (
-    <div className="overflow-hidden bg-ink py-4 text-paper" aria-label="Technologies I work with">
+    <div className="overflow-hidden bg-band py-4 text-on-band" aria-label="Technologies I work with">
       <div className="marquee flex w-max">
         {row(false)}
         {row(true)}
