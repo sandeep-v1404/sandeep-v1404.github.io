@@ -1,0 +1,271 @@
+%-------------------------
+% Resume in Latex
+% Author : Sandeep Valpasani
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[T1]{fontenc} % better PDF text extraction for ATS
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{fontawesome}
+\usepackage{setspace}
+\input{glyphtounicode}
+\usepackage[hidelinks]{hyperref}
+\usepackage{accsupp}
+
+\usepackage{tikz}
+
+% ATS-safe icon: shows the icon, but text extraction (ATS parsers, copy-paste)
+% reads the plain label instead of a stray icon-font glyph.
+% \textnormal: Font Awesome has no bold, so icons inside bold headings use the regular weight.
+\newcommand{\atsicon}[2]{\BeginAccSupp{method=pdfstringdef,ActualText={#2}}\textnormal{#1}\EndAccSupp{}}
+
+\newcommand{\ExternalLink}{%
+    \tikz[x=1.2ex, y=1.2ex, baseline=-0.05ex]{%
+        \begin{scope}[x=1ex, y=1ex]
+            \clip (-0.1,-0.1)
+                --++ (-0, 1.2)
+                --++ (0.6, 0)
+                --++ (0, -0.6)
+                --++ (0.6, 0)
+                --++ (0, -1);
+            \path[draw,
+                line width = 0.5,
+                rounded corners=0.5]
+                (0,0) rectangle (1,1);
+        \end{scope}
+        \path[draw, line width = 0.5] (0.5, 0.5)
+            -- (1, 1);
+        \path[draw, line width = 0.5] (0.6, 1)
+            -- (1, 1) -- (1, 0.6);
+        }
+    }
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generated pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1\unskip\vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+% Short company description shown after the company name, in normal weight.
+\newcommand{\companyNote}[1]{\textnormal{\small\ $|$ \textit{#1}}}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+\setlength{\footskip}{5pt}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%----------HEADING----------
+% ATS tools read the visible text, not the link target, so each link shows its
+% real URL. Icons go through \atsicon so they extract as plain labels.
+\begin{center}
+    \textbf{\Huge \scshape Sandeep Valpasani} \\ \vspace{3pt}
+    \small Software Engineer $|$ 3+ Years of Experience $|$ React, Next.js, React Native, TypeScript \\ \vspace{2pt}
+    \small \atsicon{\faPhone}{Phone:}~\href{tel:+917013344159}{\underline{+91 7013344159}} $|$
+    \atsicon{\faEnvelope}{Email:}~\href{mailto:valpasanisandeep@gmail.com}{\underline{valpasanisandeep@gmail.com}} $|$
+    \atsicon{\faLinkedinSquare}{LinkedIn:}~\href{https://www.linkedin.com/in/sandeep1404/}{\underline{linkedin.com/in/sandeep1404}} $|$
+    \atsicon{\faGithubSquare}{GitHub:}~\href{https://github.com/sandeep-v1404}{\underline{github.com/sandeep-v1404}} $|$
+    \atsicon{\faGlobe}{Portfolio:}~\href{http://sandeep-v1404.github.io/}{\underline{sandeep-v1404.github.io}}
+\end{center}
+
+%-----------EXPERIENCE-----------
+\section{Work Experience}
+  \resumeSubHeadingListStart
+  \resumeSubheading
+    {\href{https://www.track3d.ai/}{Track3D \ExternalLink} \companyNote{AI-powered construction progress tracking \& reality capture}} {Sep 2025 - Present}
+    {Software Engineer - Next.js}{In Office}
+    \resumeItemListStart
+        \resumeItem{Integrated the company's \textbf{AWS S3 multipart upload service} into the web uploader through its browser SDK for \textbf{6 capture types} (drone images and panoramas, drone and 360-degree video, laser scans, BIM/takeoff files), using parallel chunked uploads over presigned URLs.}
+        \resumeItem{Made large uploads \textbf{resumable across page refreshes and browser restarts} for up to 3 days by storing File System Access API handles in \textbf{IndexedDB}, with per-file permission recovery, offline detection and auto-reconnect.}
+        \resumeItem{Fixed presigned-URL expiry (403) and idle-session failures on large captures by capping uploads at \textbf{10 concurrent files} and opening upload sessions in \textbf{batches of 200} just ahead of use.}
+        \resumeItem{Built \textbf{enterprise and project user management (RBAC)}: roles, permissions, groups, invitations and bulk actions (assign groups, admins and regions) with search, filters and sorting.}
+        \resumeItem{Developed \textbf{progress-tracking dashboards}: trend and time-series charts, alerts, configurable stages, bulk scheduling, saved views and split-view capture comparison, plus project onboarding tracked with \textbf{Mixpanel}.}
+        \resumeItem{Built and maintained \textbf{11 feature modules} with \textbf{Preact Signals}, Tailwind CSS and shadcn/ui; wrote \textbf{29 Jest test suites (350+ test cases)} and moved \textbf{470+ icons} to tree-shakable named exports to cut bundle size.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {\href{https://www.safertek.com/}{Safertek \ExternalLink} \companyNote{Supply chain and ERP software}} {Jul 2023 - Sep 2025}
+    {Software Developer - React Native}{In Office}
+    \resumeItemListStart
+        \resumeItem{Delivered \textbf{pixel-perfect, high-performance mobile apps} for the UWareOne ERP suite, turning wireframes into production features with designers and PMs.}
+        \resumeItem{Built a reusable \textbf{UI component library} as a private npm package with documentation, keeping multiple applications consistent and maintainable.}
+        \resumeItem{Implemented navigation flows, form handling, API integrations and \textbf{global error handling}, and optimized large lists with \textbf{lazy loading, memoization and FlatList tuning}.}
+        \resumeItem{Set up automated \textbf{CI/CD pipelines}, reducing manual effort and accelerating release cycles.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {\href{https://www.gocomet.com/}{GoComet \ExternalLink} \companyNote{Logistics SaaS, 500+ enterprise customers}} {May 2022 - Oct 2022}
+    {Software Developer Intern - React}{Remote}
+    \resumeItemListStart
+      \resumeItem{Developed core React features of the \textbf{logistics management web app}, integrating \textbf{REST APIs} for shipment tracking, notifications and real-time updates.}
+      \resumeItem{Improved reliability through better \textbf{exception handling} and \textbf{unit tests}, working with backend and QA teams on production releases.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {\href{https://www.palisadoes.org/}{The Palisadoes Foundation \ExternalLink} \href{https://github.com/PalisadoesFoundation/talawa-api/pulls?q=is\%3Apr+author\%3Asandeep-v1404+is\%3Aclosed}{\atsicon{\faGithub}{GitHub}} \companyNote{Open-source non-profit}} {Dec 2021 - May 2022}
+    {Back-end Engineer - GitHub Externship}{Remote}
+    \resumeItemListStart
+      \resumeItem{Merged \textbf{47 pull requests} into Talawa API (Node.js, GraphQL), 35 of them adding or restructuring \textbf{Jest} unit and integration tests, increasing \textbf{unit test coverage by 60\%}.}
+      \resumeItem{Added a \textbf{test-coverage check to pull request CI} and fixed GitHub Actions workflows, speeding up delivery and code reviews.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {\href{https://github.com/Worktez/worktez}{WorkTez \ExternalLink} \href{https://github.com/Worktez/worktez/pulls?q=is\%3Apr+author\%3Asandeep-v1404+is\%3Aclosed}{\atsicon{\faGithub}{GitHub}} \companyNote{Open-source project management tool}} {Oct 2020 - May 2021}
+    {Web Developer - Open Source}{Remote}
+    \resumeItemListStart
+      \resumeItem{Merged \textbf{10 pull requests} into an open-source Angular and Firebase project-management app, including \textbf{Firebase Cloud Functions APIs} and role-based \textbf{authentication and permissions}.}
+      \resumeItem{Built reusable \textbf{UI components} (performance charts, loaders, query filters, validated forms) for a consistent user experience.}
+    \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Projects}
+    \resumeSubHeadingListStart
+
+      \resumeProjectHeading
+        {\textbf{\href{https://urbanescapetours.in}{Urban Escape Tours: Travel ERP \ExternalLink}} $|$ \emph{Next.js, TypeScript, Supabase, PostgreSQL}}{Dec 2026}
+        \resumeItemListStart
+          \resumeItem{Built and deployed a \textbf{full-stack website and business ERP} for a travel agency: tour packages, quote requests and WhatsApp enquiries for customers; enquiries, CRM, quotations, trips, invoices, expenses and reports for staff.}
+          \resumeItem{Designed a \textbf{19-table PostgreSQL schema} with row-level security, column-level grants, exclusion constraints that block vehicle and driver double-booking, and auto-numbering triggers, covered by \textbf{87 automated database tests}.}
+          \resumeItem{Built a quotation engine (per-km and fixed pricing, two-tier extra-km rules, live WhatsApp message) and generated quotations, GST invoices, brochures and duty slips as \textbf{client-side PDFs} to stay within serverless limits.}
+          \resumeItem{Added cash-basis trip accounting, KPI dashboards, CSV/JSON exports, token-gated guest trip passes, and \textbf{technical SEO} (JSON-LD, sitemap, on-demand cache revalidation) so content goes live without rebuilds.}
+        \resumeItemListEnd
+
+      \resumeProjectHeading
+        {\textbf{\href{https://github.com/sandeep-v1404/mini-payrun}{Mini Payroll App \atsicon{\faGithub}{GitHub}}} $|$ \emph{React, Node.js, Express, PostgreSQL (Prisma), TypeScript, AWS}}{Sep 2025}
+        \resumeItemListStart
+          \resumeItem{Built a full-stack payroll system with \textbf{authentication, employee management, timesheets and payruns}, using \textbf{JWT authentication} with refresh token rotation.}
+          \resumeItem{Automated payrun generation with payslip calculations and \textbf{PDF export to AWS S3}.}
+          \resumeItem{Added \textbf{API tests with Jest and Supertest} and a shared Postman collection for external testing.}
+        \resumeItemListEnd
+
+      \resumeProjectHeading
+        {\textbf{\href{https://github.com/sandeep-v1404/wellness-extension-public/}{MindfulDesk \atsicon{\faGithub}{GitHub}}} $|$ \emph{React, TypeScript, Vite, Chrome Extension (Manifest V3), Tailwind CSS}}{Aug 2025}
+        \resumeItemListStart
+          \resumeItem{Built a Chrome extension for \textbf{productivity and wellness}: focus timer, hydration and mood tracking, breathing exercises and posture reminders.}
+          \resumeItem{Packaged and published the extension with an open-source repository for community feedback.}
+        \resumeItemListEnd
+
+      \resumeProjectHeading
+        {\textbf{\href{https://github.com/sandeep-v1404/sathyabama-dental}{Sathyabama Dental: Digitalization \ExternalLink}} $|$ \emph{React, NestJS, PostgreSQL, TypeScript}}{Apr 2021 - Nov 2021}
+        \resumeItemListStart
+          \resumeItem{Designed the \textbf{application architecture} and built department-wise forms for a dental hospital, with \textbf{NestJS REST APIs} storing data in PostgreSQL.}
+          \resumeItem{Implemented \textbf{role-based access} for staff and admins in each department, with continuous deployment on Heroku.}
+        \resumeItemListEnd
+
+      % Older projects, kept here in case there is room:
+      % \resumeProjectHeading
+      %   {\textbf{\href{https://famous-taiyaki-4e31f2.netlify.app/}{ClippyGo \ExternalLink}} $|$ \emph{React, TypeScript}}{Aug 2025}
+      %   \resumeItemListStart
+      %     \resumeItem{Built an app to store and reuse job application details, with one-click \textbf{copy-to-clipboard}, inline editing, \textbf{drag-and-drop} reordering and JSON import/export.}
+      %   \resumeItemListEnd
+      % \resumeProjectHeading
+      %   {\textbf{\href{https://github.com/sandeep-v1404/angular-ecommerce}{eCommerce Application \ExternalLink}} $|$ \emph{Angular, Material UI, Firebase, Cloud Functions}}{Mar 2021 - Apr 2021}
+      %   \resumeItemListStart
+      %     \resumeItem{Built a full-stack store with Firestore and Cloud Functions, Razorpay payments and an admin dashboard for products, orders and payments.}
+      %   \resumeItemListEnd
+
+    \resumeSubHeadingListEnd
+
+%-----------SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: JavaScript, TypeScript, SQL, Python, Java, Bash, HTML/CSS} \\
+     \textbf{Frontend}{: React, Next.js, React Native, Angular, Preact Signals, Tailwind CSS, shadcn/ui, Material UI, Chakra UI} \\
+     \textbf{Backend \& Data}{: Node.js, NestJS, Express.js, REST APIs, GraphQL, PostgreSQL, MongoDB, Supabase, Firebase, IndexedDB} \\
+     \textbf{Cloud \& Tools}{: AWS (S3), Docker, Netlify, Git, Jest, Supertest, Postman, Mixpanel, Linux, Claude Code (AI-assisted development)}
+    }}
+ \end{itemize}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {\href{https://www.sathyabama.ac.in/}{Sathyabama Institute of Science and Technology \ExternalLink}}{Chennai, Tamil Nadu}
+      {B.E. in Computer Science and Engineering; CGPA: 9.0/10}{Jun 2019 - Aug 2023}
+  \resumeSubHeadingListEnd
+
+%-----------ACHIEVEMENTS-----------
+\section{Achievements}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Hackathons}{: \href{https://twitter.com/sodafoundation/status/1529700476228251648}{Rising Star Award, SODACODE2022 Hackathon by SODA Foundation \ExternalLink}; First Prize, Web World event at Techno Summit 2020; participant in MLH INIT 2022 and MLH Local Hack Day 2022.} \\
+     \textbf{Scholarship}{: LiFT Scholarship 2022, Cloud Captain category.}
+    }}
+ \end{itemize}
+
+\end{document}
