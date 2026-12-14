@@ -18,8 +18,8 @@ Live: **https://sandeep-v1404.github.io/**
 
 | Path | What |
 | --- | --- |
-| `src/lib/content.ts` | All copy: profile, experience, projects, skills, education, achievements |
-| `resume.tex` | Résumé source; CI compiles it to `/resume.pdf` |
+| `src/lib/content.ts` | All copy: profile, experience, case studies, projects, skills, education, achievements. May go deeper than the résumé, never contradict it |
+| `resume.tex` | Résumé source, kept concise; CI compiles it to `/resume.pdf` |
 | `src/components/sections/` | One file per page section |
 | `src/app/globals.css` | Palette (paper / ink / signal orange) and utilities |
 | `.github/workflows/deploy.yml` | Build + deploy on every push to `main` |

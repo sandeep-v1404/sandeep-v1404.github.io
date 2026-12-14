@@ -13,7 +13,9 @@ export function Hero() {
       <div className="container-page pt-10 pb-14 sm:pt-16 lg:pt-20">
         {/* Meta line */}
         <div className="label flex flex-wrap items-center gap-x-6 gap-y-2 border-b pb-5 text-muted">
-          <span>{PROFILE.role}</span>
+          <span>
+            {PROFILE.role} · {PROFILE.specialty}
+          </span>
           <span className="hidden h-px w-8 bg-line sm:block" aria-hidden />
           {current && (
             <span className="flex items-center gap-2 text-ink">
@@ -62,20 +64,21 @@ export function Hero() {
           </div>
 
           {/* Portrait, captioned like a figure */}
-          <figure className="mx-auto w-full max-w-[20rem] self-end lg:max-w-none">
-            <div className="relative aspect-square">
-              <div aria-hidden className="absolute inset-0 rounded-full border border-ink/15" />
-              <div aria-hidden className="absolute inset-[-0.9rem] rounded-full border border-dashed border-ink/15" />
+          <figure className="mx-auto w-full max-w-[20rem] self-end lg:max-w-[24rem]">
+            <div className="relative aspect-[4/5]">
+              {/* Offset frame, like a print mounted on paper */}
+              <div aria-hidden className="absolute inset-0 translate-x-3 translate-y-3 rounded-2xl border border-ink/25" />
+              {/* Source is 460px square: shown at native size or below, cropped to keep the subject (right of frame) */}
               <Image
                 src={PROFILE.photo}
-                alt={`Portrait of ${PROFILE.name}`}
-                width={640}
-                height={640}
+                alt={`${PROFILE.name} at work on a laptop`}
+                width={460}
+                height={460}
                 preload
                 fetchPriority="high"
-                className="relative size-full rounded-full object-cover p-2.5 grayscale-[15%]"
+                className="relative size-full rounded-2xl object-cover object-[72%_center]"
               />
-              <span className="absolute right-[6%] bottom-[8%] grid size-20 place-items-center rounded-full bg-signal text-center font-mono text-[0.6rem] leading-tight tracking-wider text-paper uppercase shadow-lg shadow-signal/20 sm:size-24">
+              <span className="absolute top-5 -left-4 grid size-20 -rotate-6 place-items-center rounded-full bg-signal text-center font-mono text-[0.6rem] leading-tight tracking-wider text-paper uppercase shadow-lg shadow-signal/25 sm:size-24">
                 3+ yrs
                 <br />
                 shipping

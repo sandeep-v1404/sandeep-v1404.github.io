@@ -7,7 +7,7 @@ export function Skills() {
       <div className="container-page space-y-12 sm:space-y-16">
         <SectionHeading
           tone="ink"
-          index="04"
+          index="05"
           label="Toolkit"
           title={
             <>

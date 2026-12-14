@@ -47,7 +47,7 @@ export function SiteHeader() {
           <span aria-hidden className="size-1.5 rounded-full bg-signal" />
         </a>
 
-        <nav className="ml-auto hidden items-center gap-7 md:flex" aria-label="Main">
+        <nav className="ml-auto hidden items-center gap-6 lg:flex" aria-label="Main">
           {NAV.map((item, i) => (
             <a
               key={item.href}
@@ -66,7 +66,7 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2 md:ml-2">
+        <div className="ml-auto flex items-center gap-2 lg:ml-2">
           <a
             href={PROFILE.resumeUrl}
             download="Sandeep-Valpasani-Resume.pdf"
@@ -80,14 +80,14 @@ export function SiteHeader() {
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="grid size-10 place-items-center rounded-full border border-ink/15 transition-colors hover:bg-ink hover:text-paper md:hidden"
+            className="grid size-10 place-items-center rounded-full border border-ink/15 transition-colors hover:bg-ink hover:text-paper lg:hidden"
           >
             {open ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
         </div>
       </div>
 
-      <div id="mobile-nav" hidden={!open} className="border-t bg-paper md:hidden">
+      <div id="mobile-nav" hidden={!open} className="border-t bg-paper lg:hidden">
         <nav className="container-page flex flex-col py-2" aria-label="Mobile">
           {NAV.map((item, i) => (
             <a

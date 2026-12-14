@@ -15,7 +15,7 @@ export function Contact() {
     <section id="contact" className="border-t border-line-dark bg-ink pt-20 pb-16 text-paper sm:pt-28">
       <div className="container-page grid gap-14 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
         <div data-reveal className="min-w-0 space-y-8">
-          <SectionLabel index="05" tone="ink">
+          <SectionLabel index="06" tone="ink">
             Contact
           </SectionLabel>
           <h2 className="display text-[3.25rem] text-balance sm:text-8xl xl:text-9xl">

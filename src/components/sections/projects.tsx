@@ -5,10 +5,10 @@ import { FEATURED_PROJECT as F, MORE_PROJECTS, PROFILE, PROJECTS, type Project }
 
 export function Projects() {
   return (
-    <section id="projects" className="border-t py-20 sm:py-28">
+    <section id="projects" className="border-t bg-paper-2/60 py-20 sm:py-28">
       <div className="container-page space-y-12 sm:space-y-16">
         <SectionHeading
-          index="03"
+          index="04"
           label="Selected work"
           title={
             <>
@@ -33,7 +33,8 @@ export function Projects() {
             </p>
             <div className="space-y-3">
               <h3 className="display text-5xl sm:text-7xl">{F.title}</h3>
-              <p className="text-lg text-muted-dark">{F.tagline}</p>
+              <p className="text-lg text-paper/90">{F.tagline}</p>
+              <p className="max-w-xl text-[0.95rem] leading-relaxed text-muted-dark">{F.context}</p>
             </div>
             <ul className="space-y-3.5">
               {F.points.map((p) => (
@@ -45,11 +46,16 @@ export function Projects() {
                 </li>
               ))}
             </ul>
-            {F.live && (
-              <a href={F.live} {...external} className={btn.signal}>
-                Visit {F.live.replace(/^https?:\/\//, "")} <ArrowUpRight className="size-4" aria-hidden />
+            <div className="flex flex-wrap gap-3">
+              {F.live && (
+                <a href={F.live} {...external} className={btn.signal}>
+                  Visit {F.live.replace(/^https?:\/\//, "")} <ArrowUpRight className="size-4" aria-hidden />
+                </a>
+              )}
+              <a href="#urban-escape" className={btn.outlineDark}>
+                Read the case study
               </a>
-            )}
+            </div>
           </div>
 
           {/* Spec sheet */}
@@ -63,6 +69,17 @@ export function Projects() {
                 </div>
               ))}
             </dl>
+            <div className="space-y-3 border-b border-line-dark px-6 py-6 sm:px-10">
+              <p className="label text-muted-dark">Staff modules</p>
+              <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm text-paper/85">
+                {F.modules.map((m) => (
+                  <li key={m} className="flex items-center gap-2">
+                    <span aria-hidden className="size-1 shrink-0 rounded-full bg-signal-bright" />
+                    {m}
+                  </li>
+                ))}
+              </ul>
+            </div>
             <div className="space-y-3 px-6 py-6 sm:px-10">
               <p className="label text-muted-dark">Stack</p>
               <ul className="flex flex-wrap gap-1.5">
@@ -126,7 +143,7 @@ function ProjectColumn({ project: p, index }: { project: Project; index: number 
       ].join(" ")}
     >
       <div className="label flex justify-between text-muted">
-        <span className="text-signal">03.{index + 1}</span>
+        <span className="text-signal">04.{index + 1}</span>
         <span>{p.date}</span>
       </div>
       <div className="space-y-2">

@@ -1,6 +1,10 @@
 /**
- * Everything the portfolio says, in one place. Source of truth: resume.tex
- * at the repo root (also compiled to /resume.pdf in CI). Keep them in step.
+ * Everything the portfolio says, in one place.
+ *
+ * Sources: resume.tex at the repo root (kept short; compiled to /resume.pdf in
+ * CI) for the facts, plus longer-form detail the résumé has no room for: the
+ * Track3D uploader write-up and the Urban Escape Tours README/design notes.
+ * The portfolio may say more than the résumé, never something different.
  *
  * Inline `**bold**` in bullet text renders as <strong> (see <RichText>).
  */
@@ -10,11 +14,13 @@ export const PROFILE = {
   shortName: "Sandeep",
   initials: "SV",
   role: "Software Engineer",
+  specialty: "Frontend / Full-Stack",
   headline: "I build fast, reliable web and mobile products.",
   summary:
     "Software engineer with 3+ years of experience across React, Next.js, React Native and TypeScript. I ship production features end to end, from resumable large-file uploads and role-based access control to full-stack business software, and I care about tests, performance and clean, reusable UI.",
-  focus: ["React", "Next.js", "React Native", "TypeScript"],
-  photo: "/images/sandeep.webp",
+  /** Strongest skills, in order. */
+  focus: ["React", "Next.js", "TypeScript", "React Native", "Node.js"],
+  photo: "/images/sandeep-desk.webp",
   siteUrl: "https://sandeep-v1404.github.io",
   resumeUrl: "/resume.pdf",
   email: "valpasanisandeep@gmail.com",
@@ -135,12 +141,43 @@ export type Project = {
 };
 
 /** The flagship project, shown as the large feature card. */
-export const FEATURED_PROJECT: Project & { highlights: { value: string; label: string }[] } = {
+export const FEATURED_PROJECT: Project & {
+  context: string;
+  highlights: { value: string; label: string }[];
+  modules: string[];
+} = {
   title: "Urban Escape Tours",
   tagline: "Full-stack website and business ERP for a travel agency",
+  context:
+    "Built solo, end to end, for a travel agency in Hyderabad. It runs on the free tiers of Netlify and Supabase, and the business uses it for its day-to-day operations.",
   date: "Dec 2026",
-  stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
+  stack: [
+    "Next.js 16",
+    "TypeScript",
+    "Supabase",
+    "PostgreSQL",
+    "Tailwind CSS v4",
+    "shadcn/ui",
+    "React PDF",
+    "Recharts",
+    "Netlify",
+  ],
   live: "https://urbanescapetours.in",
+  /** What the staff side covers (from the project README). */
+  modules: [
+    "Enquiry inbox",
+    "Quotation builder",
+    "Customer CRM",
+    "Trips & vehicle calendar",
+    "Payments & expenses",
+    "GST invoices",
+    "Fleet & compliance",
+    "Website CMS",
+    "Reports (CSV + PDF)",
+    "Theme builder",
+    "Guest trip pass",
+    "Email notifications",
+  ],
   highlights: [
     { value: "19", label: "PostgreSQL tables with row-level security" },
     { value: "87", label: "Automated database tests" },
@@ -153,6 +190,81 @@ export const FEATURED_PROJECT: Project & { highlights: { value: string; label: s
     "Cash-basis trip accounting, KPI dashboards, CSV/JSON exports, token-gated guest trip passes, and **technical SEO** (JSON-LD, sitemap, on-demand cache revalidation).",
   ],
 };
+
+export type CaseStudy = {
+  id: string;
+  kicker: string;
+  title: string;
+  context: string;
+  /** "Steps" read as a sequence; "Decisions" read as independent choices. */
+  stepsLabel: string;
+  steps: { title: string; text: string }[];
+  takeaway: string;
+  stack: string[];
+  link?: { href: string; label: string };
+};
+
+/** Longer write-ups of the two pieces of work that best show how I work. */
+export const CASE_STUDIES: CaseStudy[] = [
+  {
+    id: "resumable-uploads",
+    kicker: "Track3D · Upload reliability",
+    title: "Uploads that survive refreshes, restarts and dropped connections",
+    context:
+      "Site teams upload drone images, 360-degree videos and laser scans to Track3D's construction progress-tracking platform, often **thousands of files or several gigabytes per capture**, from connections that drop. If an upload failed halfway, they had to start again.",
+    stepsLabel: "How it came together",
+    steps: [
+      {
+        title: "Chunked, parallel uploads",
+        text: "Integrated the company's **S3 multipart upload service** into the web app through its browser SDK, for 6 capture types, with parallel chunked uploads over presigned URLs.",
+      },
+      {
+        title: "Resumable for up to 3 days",
+        text: "Stored **File System Access API handles in IndexedDB**, so uploads pick up again after a refresh or browser restart. If the browser loses file permission, **one prompt** restores it instead of making users find every file again.",
+      },
+      {
+        title: "Tracing the 403s",
+        text: "Only large captures failed. Starting every file at once **queued thousands of presigned requests behind the browser's six-connection limit**, so the URLs expired before they were sent, and sessions opened up front were closed as idle.",
+      },
+      {
+        title: "The fix",
+        text: "Capped uploads at **10 concurrent files** and opened upload sessions in **batches of 200**, just before they were needed. The logic is covered by Jest tests.",
+      },
+    ],
+    takeaway:
+      "People only notice an uploader when it fails. Making it reliable for people working from a construction site is the kind of work I find most satisfying.",
+    stack: ["Next.js", "TypeScript", "AWS S3 multipart", "File System Access API", "IndexedDB", "Jest"],
+  },
+  {
+    id: "urban-escape",
+    kicker: "Urban Escape Tours · Product design",
+    title: "Software designed around how a business actually works",
+    context:
+      "A website and business system for a Hyderabad travel agency, built end to end on my own: the public site where customers browse tour packages and request quotes, and the admin where staff handle **enquiries, quotations, trips, payments, expenses and invoices**.",
+    stepsLabel: "Decisions that shaped it",
+    steps: [
+      {
+        title: "WhatsApp-first quotations",
+        text: "Quotations are generated as **ready-to-send WhatsApp messages**, because that's where the agency reaches its customers.",
+      },
+      {
+        title: "Tax decided at download",
+        text: "GST is chosen **only when a PDF is downloaded** (none, or 5/12/18%, intra- or inter-state), because some customers need a tax invoice and others don't.",
+      },
+      {
+        title: "Rules live in the database",
+        text: "Vehicle and driver double-booking is blocked by **Postgres exclusion constraints**, not only in the UI. All 19 tables use row-level security, and **87 automated tests** cover access rules and money calculations.",
+      },
+      {
+        title: "Engineered for free tiers",
+        text: "Hosted on Netlify and Supabase free plans: **PDFs render in the browser** to stay within serverless time limits, receipt photos are compressed before upload, and public pages refresh on edit **without a rebuild**.",
+      },
+    ],
+    takeaway: "A real business runs on it, and I owned every decision, from the schema to the PDF layout.",
+    stack: ["Next.js 16", "Supabase", "PostgreSQL", "Row-level security", "React PDF", "Netlify"],
+    link: { href: "https://urbanescapetours.in", label: "urbanescapetours.in" },
+  },
+];
 
 export const PROJECTS: Project[] = [
   {
@@ -250,6 +362,7 @@ export const ACHIEVEMENTS: { title: string; detail: string; url?: string }[] = [
 export const NAV = [
   { href: "#about", label: "About" },
   { href: "#experience", label: "Experience" },
+  { href: "#case-studies", label: "Case studies" },
   { href: "#projects", label: "Projects" },
   { href: "#skills", label: "Skills" },
   { href: "#contact", label: "Contact" },
