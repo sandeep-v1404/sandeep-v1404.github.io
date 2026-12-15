@@ -20,7 +20,7 @@ export function About() {
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {/* Story */}
-          <article data-reveal className="flex flex-col justify-between gap-8 rounded-2xl border bg-paper-3 p-6 sm:col-span-2 sm:p-8 lg:row-span-2">
+          <article data-reveal className="flex flex-col justify-between gap-8 rounded-lg border bg-paper-3 p-6 sm:col-span-2 sm:p-8 lg:row-span-2">
             <div className="space-y-5 text-base leading-relaxed text-muted sm:text-[1.05rem]">
               <p>
                 I like the hard middle of product work, where reliability, performance and UX meet. At{" "}
@@ -57,12 +57,12 @@ export function About() {
               data-reveal
               href={current.url}
               {...external}
-              className="group relative flex min-h-56 flex-col justify-between gap-6 rounded-2xl bg-band p-6 text-on-band sm:col-span-2 sm:p-8"
+              className="group relative flex min-h-56 flex-col justify-between gap-6 rounded-lg bg-band p-6 text-on-band sm:col-span-2 sm:p-8"
             >
               <Corner />
               <p className="label text-signal-bright">Now · {current.period}</p>
               <div className="space-y-2">
-                <h3 className="display text-4xl sm:text-5xl">{current.company}</h3>
+                <h3 className="display text-4xl">{current.company}</h3>
                 <p className="text-sm text-muted-dark">
                   {current.role} · {current.note}
                 </p>
@@ -75,7 +75,7 @@ export function About() {
             data-reveal
             href={PROFILE.github}
             {...external}
-            className="group relative flex min-h-56 flex-col justify-between gap-6 rounded-2xl bg-signal-bright p-6 text-on-signal"
+            className="group relative flex min-h-56 flex-col justify-between gap-6 rounded-lg bg-signal-fill p-6 text-on-signal"
           >
             <Corner tone="signal" />
             <GitHubIcon className="size-6" />
@@ -90,7 +90,7 @@ export function About() {
             data-reveal
             href={EDUCATION.url}
             {...external}
-            className="group relative flex min-h-56 flex-col justify-between gap-6 rounded-2xl border bg-paper-2 p-6"
+            className="group relative flex min-h-56 flex-col justify-between gap-6 rounded-lg border bg-paper-2 p-6"
           >
             <Corner tone="paper" />
             <p className="label text-muted">Education</p>
@@ -103,7 +103,7 @@ export function About() {
           </a>
 
           {/* Achievements */}
-          <div data-reveal className="rounded-2xl border bg-paper-3 sm:col-span-2 lg:col-span-4">
+          <div data-reveal className="rounded-lg border bg-paper-3 sm:col-span-2 lg:col-span-4">
             <p className="label border-b px-6 py-4 text-muted sm:px-8">Recognition</p>
             <ul className="grid sm:grid-cols-2 lg:grid-cols-4">
               {ACHIEVEMENTS.map((a, i) => (
@@ -117,7 +117,7 @@ export function About() {
                     i === 2 ? "lg:border-l" : "",
                   ].join(" ")}
                 >
-                  <p className="font-serif text-2xl leading-tight">
+                  <p className="font-display text-xl leading-tight font-semibold tracking-tight">
                     {a.url ? (
                       <a href={a.url} {...external} className="inline-flex items-start gap-1 hover:text-signal">
                         {a.title} <ArrowUpRight className="mt-1 size-4 shrink-0" aria-hidden />
@@ -140,14 +140,14 @@ export function About() {
 /** Corner arrow on clickable tiles. */
 function Corner({ tone = "ink" }: { tone?: "ink" | "signal" | "paper" }) {
   const styles = {
-    ink: "border-line-dark text-on-band group-hover:bg-signal-bright group-hover:text-on-signal group-hover:border-signal-bright",
-    signal: "border-on-signal/25 text-on-signal group-hover:bg-on-signal group-hover:text-signal-bright",
+    ink: "border-line-dark text-on-band group-hover:bg-signal-fill group-hover:text-on-signal group-hover:border-signal-fill",
+    signal: "border-on-signal/25 text-on-signal group-hover:bg-on-signal group-hover:text-signal-fill",
     paper: "border-ink/15 text-ink group-hover:bg-ink group-hover:text-paper",
   }[tone];
   return (
     <span
       aria-hidden
-      className={`absolute top-5 right-5 grid size-10 place-items-center rounded-full border transition-all motion-safe:group-hover:rotate-45 ${styles}`}
+      className={`absolute top-5 right-5 grid size-10 place-items-center rounded-md border transition-all motion-safe:group-hover:rotate-45 ${styles}`}
     >
       <ArrowUpRight className="size-4" />
     </span>

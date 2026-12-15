@@ -23,16 +23,16 @@ export function Projects() {
         />
 
         {/* Flagship */}
-        <article data-reveal className="grid overflow-hidden rounded-3xl bg-band text-on-band lg:grid-cols-[1.5fr_1fr]">
+        <article data-reveal className="grid overflow-hidden rounded-xl bg-band text-on-band lg:grid-cols-[1.5fr_1fr]">
           <div className="space-y-8 p-6 sm:p-10 lg:p-12">
             <p className="label flex flex-wrap items-center gap-3 text-muted-dark">
-              <span className="rounded-full bg-signal-bright px-2.5 py-1 text-on-signal">Featured</span>
+              <span className="rounded-sm bg-signal-fill px-2 py-1 text-on-signal">Featured</span>
               <span>Live product</span>
               <span aria-hidden>·</span>
               <span>{F.date}</span>
             </p>
             <div className="space-y-3">
-              <h3 className="display text-5xl sm:text-7xl">{F.title}</h3>
+              <h3 className="display text-4xl sm:text-6xl">{F.title}</h3>
               <p className="text-lg text-on-band/90">{F.tagline}</p>
               <p className="max-w-xl text-[0.95rem] leading-relaxed text-muted-dark">{F.context}</p>
             </div>
@@ -65,7 +65,7 @@ export function Projects() {
               {F.highlights.map((h) => (
                 <div key={h.label} className="flex items-end justify-between gap-6 border-b border-line-dark px-6 py-6 sm:px-10">
                   <dt className="max-w-[12rem] text-sm leading-snug text-muted-dark">{h.label}</dt>
-                  <dd className="display tabular text-6xl text-signal-bright">{h.value}</dd>
+                  <dd className="display tabular text-5xl text-signal-bright">{h.value}</dd>
                 </div>
               ))}
             </dl>
@@ -74,7 +74,7 @@ export function Projects() {
               <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm text-on-band/85">
                 {F.modules.map((m) => (
                   <li key={m} className="flex items-center gap-2">
-                    <span aria-hidden className="size-1 shrink-0 rounded-full bg-signal-bright" />
+                    <span aria-hidden className="size-1 shrink-0 bg-signal-bright" />
                     {m}
                   </li>
                 ))}
@@ -113,7 +113,7 @@ export function Projects() {
                     {...external}
                     className="group grid items-baseline gap-2 py-5 transition-colors hover:bg-paper-2/60 sm:grid-cols-[14rem_1fr_auto_auto] sm:gap-8 sm:px-3"
                   >
-                    <span className="font-serif text-2xl group-hover:text-signal">{p.title}</span>
+                    <span className="font-display text-xl font-semibold tracking-tight group-hover:text-signal">{p.title}</span>
                     <span className="text-sm text-muted">{p.tagline}</span>
                     <span className="label text-muted">{p.stack.join(" · ")}</span>
                     <span className="label hidden items-center gap-2 text-muted sm:flex">
@@ -147,7 +147,7 @@ function ProjectColumn({ project: p, index }: { project: Project; index: number 
         <span>{p.date}</span>
       </div>
       <div className="space-y-2">
-        <h3 className="display text-4xl">
+        <h3 className="display text-3xl">
           {href ? (
             <a href={href} {...external} className="hover:text-signal">
               {p.title}

@@ -34,7 +34,7 @@ export function Experience() {
 
               {/* Who */}
               <div className="space-y-3">
-                <h3 className="display text-4xl sm:text-5xl">
+                <h3 className="display text-3xl sm:text-4xl">
                   <a href={job.url} {...external} className="group hover:text-signal">
                     {job.company}
                     <ArrowUpRight
@@ -47,15 +47,15 @@ export function Experience() {
                 <p className="text-sm text-muted">{job.note}</p>
                 <div className="flex flex-wrap gap-2 pt-1">
                   {job.current && (
-                    <span className="label inline-flex items-center gap-2 rounded-full bg-ink px-3 py-1.5 text-paper">
-                      <span className="size-1.5 rounded-full bg-signal-bright" aria-hidden /> Current
+                    <span className="label inline-flex items-center gap-2 rounded-sm bg-ink px-2.5 py-1.5 text-paper">
+                      <span className="size-1.5 bg-signal-fill" aria-hidden /> Current
                     </span>
                   )}
                   {job.prsUrl && (
                     <a
                       href={job.prsUrl}
                       {...external}
-                      className="label inline-flex items-center gap-2 rounded-full border border-ink/20 px-3 py-1.5 transition-colors hover:bg-ink hover:text-paper"
+                      className="label inline-flex items-center gap-2 rounded-sm border border-ink/20 px-2.5 py-1.5 transition-colors hover:bg-ink hover:text-paper"
                     >
                       <GitHubIcon className="size-3.5" /> Merged PRs
                     </a>

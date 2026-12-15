@@ -18,7 +18,7 @@ export function Contact() {
           <SectionLabel index="06" tone="ink">
             Contact
           </SectionLabel>
-          <h2 className="display text-[3.25rem] text-balance sm:text-8xl xl:text-9xl">
+          <h2 className="display text-[3rem] text-balance sm:text-7xl xl:text-8xl">
             Let&apos;s build something <em className="text-signal-bright">good</em>.
           </h2>
           <p className="max-w-lg text-lg leading-relaxed text-muted-dark">

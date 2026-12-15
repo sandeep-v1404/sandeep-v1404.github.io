@@ -32,7 +32,7 @@ export function Skills() {
               ].join(" ")}
             >
               <div className="flex items-baseline justify-between">
-                <h3 className="display text-3xl">{g.group}</h3>
+                <h3 className="display text-2xl">{g.group}</h3>
                 <span className="label text-signal-bright">{String(g.items.length).padStart(2, "0")}</span>
               </div>
               <ul className="space-y-2.5">

@@ -57,7 +57,7 @@ export function SectionHeading({
         <SectionLabel index={index} tone={tone}>
           {label}
         </SectionLabel>
-        <h2 className={cn("display text-5xl text-balance sm:text-6xl lg:text-7xl", dark ? "text-on-band" : "text-ink")}>{title}</h2>
+        <h2 className={cn("display text-4xl text-balance sm:text-5xl lg:text-6xl", dark ? "text-on-band" : "text-ink")}>{title}</h2>
         {description && (
           <p className={cn("max-w-2xl text-base leading-relaxed sm:text-lg", dark ? "text-muted-dark" : "text-muted")}>
             {description}
@@ -74,7 +74,7 @@ export function Tag({ children, tone = "paper" }: { children: React.ReactNode; t
   return (
     <li
       className={cn(
-        "rounded-md border px-2 py-1 font-mono text-[0.7rem] leading-none tracking-wide",
+        "rounded-sm border px-2 py-1 font-mono text-[0.7rem] leading-none tracking-wide",
         tone === "ink" ? "border-line-dark text-muted-dark" : "border-line bg-paper-3 text-muted",
       )}
     >
@@ -85,14 +85,14 @@ export function Tag({ children, tone = "paper" }: { children: React.ReactNode; t
 
 /** Button styles shared across sections. */
 export const btn = {
-  ink: "inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 text-sm font-medium text-paper transition-colors hover:bg-signal focus-visible:outline-2 focus-visible:outline-offset-2",
+  ink: "inline-flex h-12 items-center justify-center gap-2 rounded-md bg-ink px-6 text-sm font-medium text-paper transition-colors hover:bg-signal focus-visible:outline-2 focus-visible:outline-offset-2",
   signal:
-    "inline-flex h-12 items-center justify-center gap-2 rounded-full bg-signal-bright px-6 text-sm font-medium text-on-signal transition-colors hover:bg-on-band focus-visible:outline-2 focus-visible:outline-offset-2",
+    "inline-flex h-12 items-center justify-center gap-2 rounded-md bg-signal-fill px-6 text-sm font-medium text-on-signal transition-colors hover:bg-on-band hover:text-band focus-visible:outline-2 focus-visible:outline-offset-2",
   outline:
-    "inline-flex h-12 items-center justify-center gap-2 rounded-full border border-ink/20 px-6 text-sm font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2",
+    "inline-flex h-12 items-center justify-center gap-2 rounded-md border border-ink/20 px-6 text-sm font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2",
   outlineDark:
-    "inline-flex h-12 items-center justify-center gap-2 rounded-full border border-line-dark px-6 text-sm font-medium text-on-band transition-colors hover:border-on-band hover:bg-on-band hover:text-band focus-visible:outline-2 focus-visible:outline-offset-2",
-  icon: "grid size-12 place-items-center rounded-full border border-ink/15 text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2",
+    "inline-flex h-12 items-center justify-center gap-2 rounded-md border border-line-dark px-6 text-sm font-medium text-on-band transition-colors hover:border-on-band hover:bg-on-band hover:text-band focus-visible:outline-2 focus-visible:outline-offset-2",
+  icon: "grid size-12 place-items-center rounded-md border border-ink/15 text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2",
 };
 
 /** Props for links that leave the site. */

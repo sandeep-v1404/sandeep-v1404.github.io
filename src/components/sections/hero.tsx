@@ -32,8 +32,9 @@ export function Hero() {
         <div className="grid gap-12 pt-10 sm:pt-14 lg:grid-cols-[1.7fr_1fr] lg:gap-16">
           {/* Statement */}
           <div className="space-y-10">
-            <h1 className="display text-[3.4rem] text-balance sm:text-8xl xl:text-[7.25rem]">
-              I build fast, reliable <em className="text-signal">web &amp; mobile</em> products.
+            <h1 className="display text-[2.75rem] tracking-[-0.01em] uppercase sm:text-7xl xl:text-[5.75rem]">
+              I build fast, reliable <em className="text-signal">web &amp; mobile</em> products
+              <span aria-hidden className="ml-[0.12em] inline-block size-[0.62em] translate-y-[-0.04em] bg-signal-fill align-baseline" />
             </h1>
 
             <div>
@@ -67,7 +68,7 @@ export function Hero() {
           <figure className="mx-auto w-full max-w-[20rem] self-end lg:max-w-[24rem]">
             <div className="relative aspect-[4/5]">
               {/* Offset frame, like a print mounted on paper */}
-              <div aria-hidden className="absolute inset-0 translate-x-3 translate-y-3 rounded-2xl border border-ink/25" />
+              <div aria-hidden className="absolute inset-0 translate-x-3 translate-y-3 rounded-md bg-signal-fill" />
               {/* Source is 460px square: shown at native size or below, cropped to keep the subject (right of frame) */}
               <Image
                 src={PROFILE.photo}
@@ -76,12 +77,10 @@ export function Hero() {
                 height={460}
                 preload
                 fetchPriority="high"
-                className="relative size-full rounded-2xl object-cover object-[72%_center]"
+                className="relative size-full rounded-md object-cover object-[72%_center]"
               />
-              <span className="absolute top-5 -left-4 grid size-20 -rotate-6 place-items-center rounded-full bg-signal text-center font-mono text-[0.6rem] leading-tight tracking-wider text-paper uppercase shadow-lg shadow-signal/25 sm:size-24">
-                3+ yrs
-                <br />
-                shipping
+              <span className="absolute top-5 -left-3 bg-ink px-3 py-2 font-mono text-[0.65rem] leading-tight tracking-wider text-paper uppercase">
+                3+ yrs shipping
               </span>
             </div>
             <figcaption className="label mt-6 flex justify-between border-t pt-3 text-muted">
@@ -103,7 +102,7 @@ export function Hero() {
                 i >= 2 ? "border-t lg:border-t-0" : "",
               ].join(" ")}
             >
-              <dd className="display tabular text-6xl sm:text-7xl">{s.value}</dd>
+              <dd className="display tabular text-5xl sm:text-6xl">{s.value}</dd>
               <dt className="label max-w-[14rem] leading-relaxed text-muted">{s.label}</dt>
             </div>
           ))}
@@ -122,9 +121,7 @@ function TechTicker({ items }: { items: string[] }) {
       {items.map((t) => (
         <li key={t} className="flex items-center gap-8 pr-8 font-mono text-sm tracking-wide whitespace-nowrap">
           {t}
-          <span aria-hidden className="text-signal-bright">
-            ✳
-          </span>
+          <span aria-hidden className="size-1.5 bg-signal-bright" />
         </li>
       ))}
     </ul>

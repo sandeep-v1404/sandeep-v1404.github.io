@@ -39,7 +39,7 @@ function Study({ study: c, index }: { study: CaseStudy; index: number }) {
           <span className="text-signal">03.{index + 1}</span>
           {c.kicker}
         </p>
-        <h3 id={`${c.id}-title`} className="display text-4xl text-balance sm:text-5xl">
+        <h3 id={`${c.id}-title`} className="display text-3xl text-balance sm:text-4xl">
           {c.title}
         </h3>
         <p className="text-base leading-relaxed text-muted">
@@ -74,8 +74,8 @@ function Study({ study: c, index }: { study: CaseStudy; index: number }) {
             </li>
           ))}
         </ol>
-        <blockquote className="border-l-2 border-signal pl-6">
-          <p className="font-serif text-2xl leading-snug text-balance italic sm:text-3xl">{c.takeaway}</p>
+        <blockquote className="border-l-4 border-signal-fill pl-6">
+          <p className="font-display text-xl leading-snug font-medium tracking-tight text-balance sm:text-2xl">{c.takeaway}</p>
         </blockquote>
       </div>
     </article>

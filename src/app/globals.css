@@ -1,64 +1,67 @@
 @import "tailwindcss";
 
 /*
- * "Engineer's notebook" palette: warm paper, near-black ink, one signal-orange
- * accent. Hairline rules do the structural work; no gradients or glows.
+ * Swiss grid: cool off-white, true black, one cobalt accent. Grotesk type,
+ * hairline rules and a strict grid do the work; no gradients or glows.
  *
  * Two token families:
  *   page  - paper / paper-2 / paper-3 backgrounds, ink text, muted, line.
  *           These FLIP in dark mode (ink becomes the light text colour), so
- *           "inverse" pills and buttons (bg-ink text-paper) keep working.
+ *           "inverse" buttons (bg-ink text-paper) keep working.
  *   band  - band / band-2 surfaces with on-band text, muted-dark, line-dark.
  *           The deliberately dark sections (skills, contact, footer, featured
  *           card). They stay dark in both modes.
- * Text on the orange accent always uses on-signal (a fixed near-black).
+ * Accent:
+ *   signal        accent TEXT on page surfaces (deeper in light, lighter in dark)
+ *   signal-bright accent TEXT on band surfaces
+ *   signal-fill   solid cobalt for tiles, buttons, badges; text on it is on-signal (white)
  *
  * Dark mode: `.dark` on <html>, set before first paint by the inline script
  * in app/layout.tsx (stored choice, else the OS preference).
  */
 :root {
   color-scheme: light;
-  --paper: #f3f0e8;
-  --paper-2: #e9e4d8;
-  --paper-3: #fbfaf6;
-  --ink: #161614;
-  --muted: #6b675d;
-  --line: #d8d2c3;
-  --grid-line: rgb(22 22 20 / 0.06);
-  /* Signal orange: a deeper tone for text on paper (AA), a brighter one on dark surfaces. */
-  --signal: #e14d1b;
-  --signal-bright: #ff6b35;
-  --on-signal: #161614;
+  --paper: #f4f5f7;
+  --paper-2: #e9ebef;
+  --paper-3: #ffffff;
+  --ink: #0b0c0e;
+  --muted: #5b616b;
+  --line: #d9dce1;
+  --grid-line: rgb(11 12 14 / 0.05);
+  --signal: #2f4bff;
+  --signal-bright: #8b9cff;
+  --signal-fill: #2f4bff;
+  --on-signal: #ffffff;
 
-  --band: #161614;
-  --band-2: #22211e;
-  --on-band: #f3f0e8;
-  --muted-dark: #a19d92;
-  --line-dark: #3a3934;
+  --band: #0b0c0e;
+  --band-2: #16181c;
+  --on-band: #f4f5f7;
+  --muted-dark: #9aa1ac;
+  --line-dark: #2a2d33;
 }
 
-/* Warm near-black "night paper": same character, not a blue-black. */
 .dark {
   color-scheme: dark;
-  --paper: #141311;
-  --paper-2: #1b1a17;
-  --paper-3: #1f1e1a;
-  --ink: #ede9df;
-  --muted: #a39f94;
-  --line: #312f2a;
-  --grid-line: rgb(237 233 223 / 0.045);
-  --signal: #ff7040;
+  --paper: #0b0c0e;
+  --paper-2: #121418;
+  --paper-3: #15171b;
+  --ink: #e8eaed;
+  --muted: #9aa1ac;
+  --line: #23262c;
+  --grid-line: rgb(232 234 237 / 0.045);
+  --signal: #7c8fff;
+  --signal-fill: #3b55ff;
 
-  /* Bands sit a step darker than the page so they still read as separate sections. */
-  --band: #0c0b0a;
-  --band-2: #171614;
-  --line-dark: #2b2a26;
+  /* Bands are raised a step above the black page so they still read as sections. */
+  --band: #14161a;
+  --band-2: #1b1e23;
+  --line-dark: #2a2e35;
 }
 
 @theme inline {
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --color-paper: var(--paper);
   --color-paper-2: var(--paper-2);
@@ -68,6 +71,7 @@
   --color-line: var(--line);
   --color-signal: var(--signal);
   --color-signal-bright: var(--signal-bright);
+  --color-signal-fill: var(--signal-fill);
   --color-on-signal: var(--on-signal);
 
   --color-band: var(--band);
@@ -107,7 +111,7 @@
     cursor: pointer;
   }
   ::selection {
-    background: var(--signal-bright);
+    background: var(--signal-fill);
     color: var(--on-signal);
   }
   @media (prefers-reduced-motion: reduce) {
@@ -132,11 +136,22 @@
 }
 
 /* Display serif headings: tight, large, slightly negative tracking. */
+/* Display headings: bold grotesk in a slightly condensed cut, tight tracking. */
 @utility display {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: 84%;
+  font-optical-sizing: auto;
+  line-height: 0.94;
+  letter-spacing: -0.022em;
+}
+
+/* Emphasis inside headings is colour, never a (faux) italic: the grotesk has no italic. */
+.display em,
+h1 em,
+h2 em,
+h3 em {
+  font-style: normal;
 }
 
 /* Small monospace label ("(01) About", dates, metadata). */
@@ -156,8 +171,8 @@
   background-image:
     linear-gradient(var(--grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
 }
 
 /* Animated underline for text links. */

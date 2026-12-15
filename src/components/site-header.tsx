@@ -38,14 +38,14 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b bg-paper/85 backdrop-blur-md">
       <a
         href="#main"
-        className="sr-only rounded-full bg-ink px-4 py-2 text-sm text-paper focus:not-sr-only focus:absolute focus:top-3 focus:left-3"
+        className="sr-only rounded-md bg-ink px-4 py-2 text-sm text-paper focus:not-sr-only focus:absolute focus:top-3 focus:left-3"
       >
         Skip to content
       </a>
       <div className="container-page flex h-16 items-center gap-6">
-        <a href="#top" className="flex shrink-0 items-baseline gap-2" aria-label={`${PROFILE.name}, back to top`}>
-          <span className="display text-2xl">{PROFILE.name}</span>
-          <span aria-hidden className="size-1.5 rounded-full bg-signal" />
+        <a href="#top" className="flex shrink-0 items-center gap-2" aria-label={`${PROFILE.name}, back to top`}>
+          <span className="font-display text-[1.05rem] font-bold tracking-tight uppercase [font-stretch:90%]">{PROFILE.name}</span>
+          <span aria-hidden className="size-2 bg-signal-fill" />
         </a>
 
         <nav className="ml-auto hidden items-center gap-6 lg:flex" aria-label="Main">
@@ -72,7 +72,7 @@ export function SiteHeader() {
           <a
             href={PROFILE.resumeUrl}
             download="Sandeep-Valpasani-Resume.pdf"
-            className="hidden h-9 items-center gap-2 rounded-full bg-ink px-4 text-sm text-paper transition-colors hover:bg-signal sm:inline-flex"
+            className="hidden h-9 items-center gap-2 rounded-md bg-ink px-4 text-sm text-paper transition-colors hover:bg-signal-fill hover:text-on-signal sm:inline-flex"
           >
             Résumé <ArrowDownToLine className="size-3.5" aria-hidden />
           </a>
@@ -82,7 +82,7 @@ export function SiteHeader() {
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="grid size-10 place-items-center rounded-full border border-ink/15 transition-colors hover:bg-ink hover:text-paper lg:hidden"
+            className="grid size-10 place-items-center rounded-md border border-ink/15 transition-colors hover:bg-ink hover:text-paper lg:hidden"
           >
             {open ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
@@ -99,14 +99,14 @@ export function SiteHeader() {
               className="flex items-baseline gap-3 border-b py-4 last:border-b-0"
             >
               <span className="font-mono text-xs text-signal">0{i + 1}</span>
-              <span className="display text-3xl">{item.label}</span>
+              <span className="display text-2xl">{item.label}</span>
             </a>
           ))}
           <a
             href={PROFILE.resumeUrl}
             download="Sandeep-Valpasani-Resume.pdf"
             onClick={() => setOpen(false)}
-            className="my-3 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-ink text-sm text-paper"
+            className="my-3 inline-flex h-11 items-center justify-center gap-2 rounded-md bg-ink text-sm text-paper"
           >
             Download résumé <ArrowDownToLine className="size-4" aria-hidden />
           </a>
