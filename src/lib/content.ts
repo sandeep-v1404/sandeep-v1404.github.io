@@ -3,7 +3,8 @@
  *
  * Sources: resume.tex at the repo root (kept short; compiled to /resume.pdf in
  * CI) for the facts, plus longer-form detail the résumé has no room for: the
- * Track3D uploader write-up and the Urban Escape Tours README/design notes.
+ * Track3D uploader write-up, the Urban Escape Tours README/design notes and
+ * the Kshana extension README.
  * The portfolio may say more than the résumé, never something different.
  *
  * Inline `**bold**` in bullet text renders as <strong> (see <RichText>).
@@ -137,6 +138,8 @@ export type Project = {
   stack: string[];
   points: string[];
   live?: string;
+  /** Text for the `live` link when the project has no source repo to show. */
+  liveLabel?: string;
   repo?: string;
 };
 
@@ -292,6 +295,20 @@ export const CASE_STUDIES: CaseStudy[] = [
 
 export const PROJECTS: Project[] = [
   {
+    title: "Kshana",
+    tagline: "A mindful new tab: focus, posture and eye breaks, and a companion that grows with your habits",
+    date: "Aug 2025 – Dec 2026",
+    stack: ["React 19", "TypeScript", "Manifest V3", "MediaPipe", "Turborepo", "Vitest"],
+    live: "https://chromewebstore.google.com/detail/gaajbbanneedbgobhkiogoglhelkimmo",
+    liveLabel: "Chrome Web Store",
+    points: [
+      "Rebuilt my earlier wellness extension (MindfulDesk) into a **Chrome new tab**: focus sessions that block distracting sites, eye and movement breaks, a breathing studio, weekly insights and a companion pet that levels up.",
+      "**On-device posture check-ins**: the camera opens for about 2 seconds every few minutes, MediaPipe scores posture in an offscreen document, and check-ins skip themselves when you're away or on a video call. Frames are never stored.",
+      "The background worker is the **single writer of state**, serialising actions from every tab through a shared, tested reducer. An AI coach runs on Chrome's built-in model or on Claude with your own key.",
+      "**Private by design**: no account, server or analytics, and no site access at install; features ask for it only when turned on.",
+    ],
+  },
+  {
     title: "Mini Payroll App",
     tagline: "Full-stack payroll with timesheets, payruns and payslips",
     date: "Sep 2025",
@@ -301,17 +318,6 @@ export const PROJECTS: Project[] = [
       "Authentication, employee management, timesheets and payruns, with **JWT auth and refresh-token rotation**.",
       "Automated payrun generation with payslip calculations and **PDF export to AWS S3**.",
       "**API tests with Jest and Supertest** plus a shared Postman collection.",
-    ],
-  },
-  {
-    title: "MindfulDesk",
-    tagline: "Chrome extension for productivity and wellness",
-    date: "Aug 2025",
-    stack: ["React", "TypeScript", "Vite", "Manifest V3", "Tailwind CSS"],
-    repo: "https://github.com/sandeep-v1404/wellness-extension-public/",
-    points: [
-      "Focus timer, hydration and mood tracking, breathing exercises and posture reminders.",
-      "Packaged and published with an **open-source repository** for community feedback.",
     ],
   },
   {
@@ -351,7 +357,7 @@ export const SKILLS: { group: string; items: string[] }[] = [
   { group: "Languages", items: ["JavaScript", "TypeScript", "SQL", "Python", "Java", "Bash", "HTML/CSS"] },
   {
     group: "Frontend",
-    items: ["React", "Next.js", "React Native", "Angular", "Preact Signals", "Tailwind CSS", "shadcn/ui", "Material UI", "Chakra UI"],
+    items: ["React", "Next.js", "React Native", "Angular", "Preact Signals", "Chrome Extensions (MV3)", "Tailwind CSS", "shadcn/ui", "Material UI", "Chakra UI"],
   },
   {
     group: "Backend & Data",
@@ -359,7 +365,7 @@ export const SKILLS: { group: string; items: string[] }[] = [
   },
   {
     group: "Cloud & Tools",
-    items: ["AWS (S3)", "Docker", "Netlify", "Git", "Jest", "Supertest", "Postman", "Mixpanel", "Linux", "Claude Code"],
+    items: ["AWS (S3)", "Docker", "Netlify", "Git", "Jest", "Vitest", "Supertest", "Postman", "Mixpanel", "Linux", "Claude Code"],
   },
 ];
 

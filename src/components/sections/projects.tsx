@@ -180,6 +180,13 @@ function ProjectColumn({ project: p, index }: { project: Project; index: number 
           <ArrowUpRight className="size-3.5 transition-transform motion-safe:group-hover:rotate-45" aria-hidden />
         </a>
       )}
+      {!p.repo && p.live && (
+        <a href={p.live} {...external} className="label group inline-flex items-center gap-2 self-start text-ink">
+          {p.live.startsWith("https://github.com/") && <GitHubIcon className="size-4" />}
+          <span className="link-underline">{p.liveLabel ?? "Visit"}</span>
+          <ArrowUpRight className="size-3.5 transition-transform motion-safe:group-hover:rotate-45" aria-hidden />
+        </a>
+      )}
     </article>
   );
 }
